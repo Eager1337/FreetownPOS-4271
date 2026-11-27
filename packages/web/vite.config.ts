@@ -10,8 +10,10 @@ import ports from "../../__ports.cjs";
 const root = path.resolve(__dirname, "../..");
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, root, "");
-  Object.assign(process.env, env);
+  if (process.env.FREETOWNPOS_OFFLINE !== "1") {
+    const env = loadEnv(mode, root, "");
+    Object.assign(process.env, env);
+  }
 
   return {
     // All env files live at the repo root — keep Vite's own env loading there too,

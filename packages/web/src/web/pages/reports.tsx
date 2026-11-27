@@ -1,12 +1,44 @@
 import { useReports } from "../queries/reports";
-import { PageHeader, Card, CardTitle, ErrorText, Badge, Empty } from "../components/ui/kit";
+import {
+  PageHeader,
+  Card,
+  CardTitle,
+  LoadError,
+  Badge,
+  Empty,
+  Skeleton,
+  useDelayed,
+} from "../components/ui/kit";
 import { le, signedLe, dayLabel } from "../lib/money";
 import { cn } from "@/lib/utils";
 
 export default function ReportsPage() {
   const r = useReports();
-  if (r.isLoading) return <p className="text-sm text-muted-foreground">Loading…</p>;
-  if (!r.data) return <ErrorText error={r.error} />;
+  const showSkeleton = useDelayed(r.isLoading);
+  if (r.isLoading) {
+    return (
+      <>
+        <PageHeader title="Reports" subtitle="For the owner. Figures are live from the sales and stock records." />
+        {showSkeleton ? (
+          <div className="flex flex-col gap-6">
+            <div className="grid grid-cols-4 gap-4">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <Skeleton key={i} className="h-[104px] rounded-xl" />
+              ))}
+            </div>
+            <Skeleton className="h-72 rounded-xl" />
+          </div>
+        ) : null}
+      </>
+    );
+  }
+  if (!r.data)
+    return (
+      <>
+        <PageHeader title="Reports" subtitle="For the owner. Figures are live from the sales and stock records." />
+        <LoadError error={r.error} onRetry={() => r.refetch()} what="Reports" />
+      </>
+    );
   const d = r.data;
   const maxDay = Math.max(1, ...d.salesByDay.map((x) => x.sales));
   const last14Total = d.salesByDay.reduce((s, x) => s + x.sales, 0);
@@ -31,7 +63,7 @@ export default function ReportsPage() {
               <div key={x.day} className="flex h-full flex-1 flex-col justify-end gap-1" title={`${dayLabel(x.day)}: ${le(x.sales)}`}>
                 <span className="text-center text-[10px] tabular-nums text-muted-foreground">{x.sales ? Math.round(x.sales / 1000) + "k" : ""}</span>
                 <div
-                  className={cn("w-full rounded-t-md", x.day === d.salesByDay[d.salesByDay.length - 1].day ? "bg-accent" : "bg-primary")}
+                  className={cn("w-full rounded-t-md", x.day === d.salesByDay[d.salesByDay.length - 1].day ? "bg-accent" : "bg-foreground/20")}
                   style={{ height: `${Math.max(2, (x.sales / maxDay) * 100)}%` }}
                 />
               </div>
@@ -120,9 +152,9 @@ export default function ReportsPage() {
 
 function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <Card className={cn(accent && "border-accent/60 bg-[#d9891c12]")}>
-      <p className="text-xs uppercase tracking-[0.06em] text-muted-foreground">{label}</p>
-      <p className="mt-2 font-display text-[26px] font-bold text-primary tabular-nums">{value}</p>
+    <Card className={cn(accent && "border-accent bg-accent text-accent-foreground")}>
+      <p className={cn("text-xs font-bold uppercase tracking-[0.06em]", accent ? "text-accent-foreground" : "text-muted-foreground")}>{label}</p>
+      <p className={cn("mt-2 text-[28px] font-extrabold tracking-[-0.02em] tabular-nums", accent ? "text-accent-foreground" : "text-foreground")}>{value}</p>
     </Card>
   );
 }

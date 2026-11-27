@@ -3,11 +3,17 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta property="og:image" content="/og-image.png" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="icon" href="/freetownpos.svg" type="image/svg+xml" />
+		<meta name="description" content="FreetownPOS: point of sale, stock control and cash-up for small shops in Freetown." />
+		<script>
+			(function () {
+				try {
+					var p = localStorage.getItem("freetownpos.theme");
+					var dark = p !== "light" && (p !== "system" || window.matchMedia("(prefers-color-scheme: dark)").matches);
+					if (dark) document.documentElement.classList.add("dark");
+				} catch (e) {}
+			})();
+		</script>
 		<title>FreetownPOS</title>
 	</head>
 	<body>

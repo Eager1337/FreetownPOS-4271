@@ -5,6 +5,7 @@ import { authed } from "../middleware/auth";
 import { db } from "../database";
 import * as schema from "../database/schema";
 import { newId } from "../util/ids";
+import { audit } from "../util/audit";
 
 /** Stock on hand per product id, summed from movements. */
 export async function stockLevels(): Promise<Record<string, number>> {
@@ -35,6 +36,7 @@ export const stock = {
         userId: context.user.id,
         createdAt: Date.now(),
       });
+      await audit(context.user, "stock", "receive", `Received ${input.qty} of ${p.name}${input.reason ? ` (${input.reason})` : ""}`);
       return { ok: true };
     }),
 
@@ -47,6 +49,8 @@ export const stock = {
       if (current + input.qty < 0) {
         throw new ORPCError("BAD_REQUEST", { message: `Only ${current} in stock` });
       }
+      const [p] = await db.select().from(schema.products).where(eq(schema.products.id, input.productId));
+      if (!p) throw new ORPCError("NOT_FOUND", { message: "Product not found" });
       await db.insert(schema.stockMovements).values({
         id: newId(),
         productId: input.productId,
@@ -56,6 +60,7 @@ export const stock = {
         userId: context.user.id,
         createdAt: Date.now(),
       });
+      await audit(context.user, "stock", "adjust", `${p.name}: ${input.qty > 0 ? "+" : ""}${input.qty} (${current} to ${current + input.qty}). ${input.reason}`);
       return { ok: true };
     }),
 

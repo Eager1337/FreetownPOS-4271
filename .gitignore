@@ -19,6 +19,7 @@ _.log
 report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # local databases
+/local-data/
 *.db
 
 # dotenv environment variable files
