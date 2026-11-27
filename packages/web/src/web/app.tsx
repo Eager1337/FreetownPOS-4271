@@ -1,6 +1,5 @@
 import { Route, Switch, Redirect } from "wouter";
 import { Provider } from "./components/provider";
-import { AgentFeedback } from "@runablehq/website-runtime";
 import { useMe } from "./queries/auth";
 import { AppShell } from "./components/layout";
 import HomePage from "./pages/home";
@@ -50,88 +49,24 @@ function App() {
       <Switch>
         <Route path="/login" component={LoginPage} />
         <Route path="/" component={HomePage} />
-        <Route path="/sales">
-          <Protected>
-            <SalesPage />
-          </Protected>
-        </Route>
+        <Route path="/sales"><Protected><SalesPage /></Protected></Route>
         <Route path="/restock"><Protected adminOnly><RestockPage /></Protected></Route>
-        <Route path="/stock">
-          <Protected>
-            <StockPage />
-          </Protected>
-        </Route>
-        <Route path="/cashup">
-          <Protected>
-            <CashUpPage />
-          </Protected>
-        </Route>
-        <Route path="/products">
-          <Protected adminOnly>
-            <ProductsPage />
-          </Protected>
-        </Route>
-        <Route path="/reports">
-          <Protected adminOnly>
-            <ReportsPage />
-          </Protected>
-        </Route>
-        <Route path="/staff">
-          <Protected adminOnly>
-            <StaffPage />
-          </Protected>
-        </Route>
-        <Route path="/receipts">
-          <Protected>
-            <ReceiptsPage />
-          </Protected>
-        </Route>
-        <Route path="/customers">
-          <Protected>
-            <CustomersPage />
-          </Protected>
-        </Route>
-        <Route path="/suppliers">
-          <Protected adminOnly>
-            <SuppliersPage />
-          </Protected>
-        </Route>
-        <Route path="/purchases">
-          <Protected adminOnly>
-            <PurchasesPage />
-          </Protected>
-        </Route>
-        <Route path="/stocktake">
-          <Protected adminOnly>
-            <StocktakePage />
-          </Protected>
-        </Route>
-        <Route path="/expenses">
-          <Protected adminOnly>
-            <ExpensesPage />
-          </Protected>
-        </Route>
-        <Route path="/profit">
-          <Protected adminOnly>
-            <ProfitPage />
-          </Protected>
-        </Route>
-        <Route path="/audit">
-          <Protected adminOnly>
-            <AuditPage />
-          </Protected>
-        </Route>
-        <Route path="/settings">
-          <Protected adminOnly>
-            <SettingsPage />
-          </Protected>
-        </Route>
-        <Route>
-          <Redirect to="/sales" />
-        </Route>
+        <Route path="/stock"><Protected><StockPage /></Protected></Route>
+        <Route path="/cashup"><Protected><CashUpPage /></Protected></Route>
+        <Route path="/products"><Protected adminOnly><ProductsPage /></Protected></Route>
+        <Route path="/reports"><Protected adminOnly><ReportsPage /></Protected></Route>
+        <Route path="/staff"><Protected adminOnly><StaffPage /></Protected></Route>
+        <Route path="/receipts"><Protected><ReceiptsPage /></Protected></Route>
+        <Route path="/customers"><Protected><CustomersPage /></Protected></Route>
+        <Route path="/suppliers"><Protected adminOnly><SuppliersPage /></Protected></Route>
+        <Route path="/purchases"><Protected adminOnly><PurchasesPage /></Protected></Route>
+        <Route path="/stocktake"><Protected adminOnly><StocktakePage /></Protected></Route>
+        <Route path="/expenses"><Protected adminOnly><ExpensesPage /></Protected></Route>
+        <Route path="/profit"><Protected adminOnly><ProfitPage /></Protected></Route>
+        <Route path="/audit"><Protected adminOnly><AuditPage /></Protected></Route>
+        <Route path="/settings"><Protected adminOnly><SettingsPage /></Protected></Route>
+        <Route><Redirect to="/sales" /></Route>
       </Switch>
-      {/* Do not remove — off by default, activated by parent iframe via postMessage */}
-      {import.meta.env.DEV && <AgentFeedback />}
     </Provider>
   );
 }
